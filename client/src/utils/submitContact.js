@@ -1,18 +1,20 @@
 const WEB3FORMS_URL = 'https://api.web3forms.com/submit';
-const RECIPIENT = 'navodya.abewickrama@gmail.com';
+
+function getAccessKey() {
+  return import.meta.env.VITE_WEB3FORMS_ACCESS_KEY?.trim() || '';
+}
+
+export function isWeb3FormsConfigured() {
+  return Boolean(getAccessKey());
+}
 
 export async function submitContactForm({ name, email, message }) {
-  const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+  const accessKey = getAccessKey();
 
-  if (!accessKey?.trim()) {
-    window.location.href = `mailto:${RECIPIENT}?subject=${encodeURIComponent(
-      `Portfolio message from ${name}`
-    )}&body=${encodeURIComponent(`From: ${name} (${email})\n\n${message}`)}`;
-    return {
-      ok: true,
-      viaMailto: true,
-      message: 'Opening your email app to send the message…',
-    };
+  if (!accessKey) {
+    throw new Error(
+      'Form not connected yet. Add your Web3Forms Access Key to Vercel (Settings → Environment Variables → VITE_WEB3FORMS_ACCESS_KEY) and redeploy.'
+    );
   }
 
   const response = await fetch(WEB3FORMS_URL, {
@@ -20,23 +22,23 @@ export async function submitContactForm({ name, email, message }) {
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
     body: JSON.stringify({
       access_key: accessKey,
-      name,
-      email,
-      message,
-      subject: `Portfolio Message from ${name}`,
+      name: name.trim(),
+      email: email.trim(),
+      message: message.trim(),
+      subject: `Portfolio Message from ${name.trim()}`,
       from_name: 'Navodya Portfolio',
+      botcheck: '',
     }),
   });
 
   const data = await response.json();
 
   if (!data.success) {
-    throw new Error(data.message || 'Failed to send message');
+    throw new Error(data.message || 'Failed to send message. Please try again.');
   }
 
   return {
     ok: true,
-    viaMailto: false,
     message: 'Message sent successfully! I will get back to you soon.',
   };
 }

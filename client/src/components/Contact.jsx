@@ -4,7 +4,7 @@ import { useInView } from 'react-intersection-observer';
 import { HiMail, HiPhone, HiLocationMarker } from 'react-icons/hi';
 import { FaLinkedinIn, FaWhatsapp, FaGithub } from 'react-icons/fa';
 import { profile } from '../data/portfolioData';
-import { submitContactForm } from '../utils/submitContact';
+import { submitContactForm, isWeb3FormsConfigured } from '../utils/submitContact';
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
@@ -16,6 +16,8 @@ export default function Contact() {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
+  const formReady = isWeb3FormsConfigured();
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
@@ -24,11 +26,11 @@ export default function Contact() {
     try {
       const result = await submitContactForm(form);
       setStatus({ type: 'success', message: result.message });
-      if (!result.viaMailto) setForm({ name: '', email: '', message: '' });
-    } catch {
+      setForm({ name: '', email: '', message: '' });
+    } catch (err) {
       setStatus({
         type: 'error',
-        message: `Could not send. Please email ${profile.email} directly.`,
+        message: err.message || `Could not send. Please email ${profile.email} directly.`,
       });
     } finally {
       setLoading(false);
@@ -119,6 +121,14 @@ export default function Contact() {
           >
             <p className="text-sm text-gray-400 mb-4">Fill in the form — I'll reply as soon as I can.</p>
 
+            {!formReady && (
+              <div className="mb-4 p-3 rounded-lg bg-gold/10 border border-gold/30 text-gold text-xs leading-relaxed">
+                Web3Forms key required: Dashboard → <strong>My First Form</strong> →{' '}
+                <strong>Form Setup</strong> → copy Access Key → add to Vercel as{' '}
+                <code className="text-gold-light">VITE_WEB3FORMS_ACCESS_KEY</code> → Redeploy
+              </div>
+            )}
+
             <div className="grid sm:grid-cols-2 gap-4 mb-4">
               <div>
                 <label htmlFor="contact-name" className="block text-xs text-gray-400 mb-1.5">Your Name</label>
@@ -166,7 +176,13 @@ export default function Contact() {
               <motion.p
                 initial={{ opacity: 0, y: -8 }}
                 animate={{ opacity: 1, y: 0 }}
-                className={`mb-3 text-xs ${status.type === 'success' ? 'text-emerald-400' : 'text-red-400'}`}
+                className={`mb-3 text-xs ${
+                  status.type === 'success'
+                    ? 'text-emerald-400'
+                    : status.type === 'info'
+                      ? 'text-gold'
+                      : 'text-red-400'
+                }`}
               >
                 {status.message}
               </motion.p>
