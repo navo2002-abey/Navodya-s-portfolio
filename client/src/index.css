@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-navy text-gray-100 font-sans antialiased overflow-x-hidden;
+    line-height: 1.6;
+  }
+
+  ::selection {
+    @apply bg-gold/30 text-white;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-gold;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-navy;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gold/40 rounded-full;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply px-4 sm:px-6 md:px-12 lg:px-24 py-16 md:py-24;
+  }
+
+  .section-title {
+    @apply font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-3 text-white;
+  }
+
+  .section-subtitle {
+    @apply text-gray-400 text-base md:text-lg max-w-2xl leading-relaxed;
+  }
+
+  .glass-card {
+    @apply bg-navy-card/90 backdrop-blur-xl border border-white/10 rounded-2xl;
+  }
+
+  .gold-gradient-text {
+    @apply bg-gradient-to-r from-gold via-gold-light to-gold bg-clip-text text-transparent;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-5 py-3 min-h-[48px] bg-gold text-navy font-semibold rounded-xl
+           hover:bg-gold-light transition-colors duration-200 active:scale-[0.98];
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 px-5 py-3 min-h-[48px] border border-gold/50 text-gold font-semibold rounded-xl
+           hover:bg-gold/10 transition-colors duration-200 active:scale-[0.98];
+  }
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(245, 197, 24, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245, 197, 24, 0.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Space for mobile quick action bar */
+@media (max-width: 767px) {
+  #contact {
+    scroll-margin-bottom: 88px;
+  }
+
+  main {
+    padding-bottom: 88px;
+  }
+}
