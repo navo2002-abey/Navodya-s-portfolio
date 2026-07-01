@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { HiChevronRight } from 'react-icons/hi';
+import { FaGithub } from 'react-icons/fa';
 import { projects } from '../data/portfolioData';
 
 const categories = ['All', 'Full-Stack', 'Enterprise', 'Mobile', 'UI/UX', 'Web', 'Backend', 'UI Design'];
@@ -76,6 +77,16 @@ export default function Projects() {
                 aria-label={`View details for ${project.name}`}
               >
                 <div className={`h-2 bg-gradient-to-r ${project.color}`} />
+                {project.image && (
+                  <div className="relative h-44 overflow-hidden border-b border-white/5">
+                    <img
+                      src={project.image}
+                      alt={`${project.name} preview`}
+                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-navy-card/90 via-transparent to-transparent" />
+                  </div>
+                )}
                 <div className="p-6">
                   <div className="flex items-start justify-between mb-4">
                     <span className="text-4xl">{project.icon}</span>
@@ -101,9 +112,22 @@ export default function Projects() {
                     )}
                   </div>
 
-                  <span className="inline-flex items-center gap-1 text-gold text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity">
-                    View Details <HiChevronRight />
-                  </span>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1 text-gold text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity">
+                      View Details <HiChevronRight />
+                    </span>
+                    {project.github && (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center gap-1.5 text-xs text-gray-400 hover:text-gold transition-colors z-10"
+                      >
+                        <FaGithub /> View on GitHub
+                      </a>
+                    )}
+                  </div>
                 </div>
               </motion.article>
             ))}
@@ -125,8 +149,18 @@ export default function Projects() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 20 }}
               onClick={(e) => e.stopPropagation()}
-              className="glass-card max-w-lg w-full p-8 max-h-[85vh] overflow-y-auto"
+              className="glass-card max-w-2xl w-full p-6 sm:p-8 max-h-[90vh] overflow-y-auto"
             >
+              {selected.image && (
+                <div className="rounded-xl overflow-hidden mb-6 border border-white/10">
+                  <img
+                    src={selected.image}
+                    alt={`${selected.name} preview`}
+                    className="w-full h-auto object-cover"
+                  />
+                </div>
+              )}
+
               <div className="flex items-start gap-4 mb-6">
                 <span className="text-5xl">{selected.icon}</span>
                 <div>
@@ -155,12 +189,24 @@ export default function Projects() {
                 ))}
               </div>
 
-              <button
-                onClick={() => setSelected(null)}
-                className="btn-outline w-full justify-center"
-              >
-                Close
-              </button>
+              <div className="flex flex-col sm:flex-row gap-3">
+                {selected.github && (
+                  <a
+                    href={selected.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-primary flex-1 justify-center"
+                  >
+                    <FaGithub /> View on GitHub
+                  </a>
+                )}
+                <button
+                  onClick={() => setSelected(null)}
+                  className="btn-outline flex-1 justify-center"
+                >
+                  Close
+                </button>
+              </div>
             </motion.div>
           </motion.div>
         )}

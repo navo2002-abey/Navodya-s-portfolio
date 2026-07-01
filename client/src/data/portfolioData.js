@@ -82,6 +82,8 @@ export const projects = [
       'Member registration, workout tracking, and admin dashboard modules',
       'GitHub Actions CI/CD pipeline for automated testing and deployment',
     ],
+    github: 'https://github.com/navo2002-abey/Smart-Gym',
+    image: '/images/projects/smart-gym.png',
   },
   {
     id: 'smart-campus',
@@ -98,6 +100,8 @@ export const projects = [
       'Spring Boot REST API backend with React client UI',
       'Maintenance ticketing with technician updates and resolutions',
     ],
+    github: 'https://github.com/navo2002-abey/it3030-paf-2026-smart-campus-group23',
+    image: '/images/projects/smart-campus.png',
   },
   {
     id: 'medicura',
@@ -114,6 +118,7 @@ export const projects = [
       'RESTful API design with MongoDB data modeling',
       'Complete patient-doctor workflow management',
     ],
+    image: '/images/projects/medicura.png',
   },
   {
     id: 'toytale',
@@ -130,6 +135,7 @@ export const projects = [
       'Interactive prototypes following usability principles',
       'Complete purchase funnel and checkout flow design',
     ],
+    image: '/images/projects/toytale.png',
   },
   {
     id: 'wellness',
@@ -146,6 +152,7 @@ export const projects = [
       'Android lifecycle management with Kotlin',
       'Daily hydration, sleep, and activity tracking',
     ],
+    image: '/images/projects/wellness.png',
   },
   {
     id: 'ticketilanka',
@@ -162,6 +169,7 @@ export const projects = [
       'Seat reservation and booking flow',
       'System flow optimization',
     ],
+    image: '/images/projects/ticketilanka.png',
   },
   {
     id: 'landlanka',
@@ -178,6 +186,7 @@ export const projects = [
       'Responsive property listing interface',
       'Inquiry management system',
     ],
+    image: '/images/projects/landlanka.png',
   },
   {
     id: 'recipepal',
@@ -194,6 +203,7 @@ export const projects = [
       'Modern Android layout guidelines',
       'Fluid navigation patterns',
     ],
+    image: '/images/projects/recipepal.png',
   },
 ];
 
